@@ -269,13 +269,13 @@ def getDucros(edge_data, Mass_c, Momx_c, Momy_c, Energy_c, gamma, N, cell_centro
         rho_in = 1.
         vx_in = u_1*np.sqrt(1.4) #.25
         
-        if cell1==-1: #
-            # left boundary (inflow)
-            rho_c1 = rho_in
-            vx_c1 = vx_in
-            vy_c1 = 0.
-            P_c1 = 1.
-            
+        
+        if cell1==-1:
+            # left boundary - treating this as an OUTFLOW boundary to get the ducros sensor. otherwise, the POD-LaSDI ROM produces non-physical point-cloud representations of the shock along the inflow boundary
+            rho_c1 = rho_c[cell0]
+            vx_c1 = vx_c[cell0]
+            vy_c1 = vy_c[cell0]
+            P_c1 = P_c[cell0]
         elif cell1==-2:
             rho_c1 = rho_c[cell0]
             vx_c1 = vx_c[cell0]
