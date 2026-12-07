@@ -76,8 +76,8 @@ interfaceError_2norm = np.zeros((Nt))
 interfaceError_sum = np.zeros((Nt))
 
 for t in range(Nt):
-    cannyFilter_approx = (feature.canny(x_hist_approx[:N,t].reshape((Nx,Nx)))).reshape((Nx*Nx))
-    cannyFilter_GT = (feature.canny(x_hist_in[testSol,:N,t].reshape((Nx,Nx)))).reshape((Nx*Nx))
+    cannyFilter_approx = (feature.canny(x_hist_approx[:N,t].reshape((Nx,Nx)),sigma=3)).reshape((Nx*Nx))
+    cannyFilter_GT = (feature.canny(x_hist_in[testSol,:N,t].reshape((Nx,Nx)),sigma=3)).reshape((Nx*Nx))
     
     if t==250:
         np.save('Kobayashi_solutions/POD_LaSDI_'+str(N_lat)+'_testSol_'+str(testSol)+'_canny250',cannyFilter_approx.reshape((Nx,Nx)))

@@ -109,10 +109,10 @@ class architecture(nn.Module):
         self.conv4_2 = torch_geometric.nn.SAGEConv(256,256,aggr='mean',project=False,bias=False)
         nn.init.xavier_uniform_(self.conv4_2.lin_l.weight)
         
-        self.layer5 = torch.nn.Linear(512,n)
+        self.layer5 = torch.nn.Linear(512,n,bias=False)
         nn.init.xavier_uniform_(self.layer5.weight.data)
 
-        self.layer6 = torch.nn.Linear(n,512)
+        self.layer6 = torch.nn.Linear(n,512,bias=False)
         nn.init.xavier_uniform_(self.layer6.weight.data)
 
 
@@ -332,8 +332,8 @@ interfaceError_2norm = np.zeros((Nt))
 interfaceError_sum = np.zeros((Nt))
 
 for t in range(Nt):
-    cannyFilter_approx = (feature.canny(x_hist_approx[:N,t].reshape((Nx,Nx)))).reshape((Nx*Nx))
-    cannyFilter_GT = (feature.canny(x_hist_in[testSol,:N,t].reshape((Nx,Nx)))).reshape((Nx*Nx))
+    cannyFilter_approx = (feature.canny(x_hist_approx[:N,t].reshape((Nx,Nx)),sigma=3)).reshape((Nx*Nx))
+    cannyFilter_GT = (feature.canny(x_hist_in[testSol,:N,t].reshape((Nx,Nx)),sigma=3)).reshape((Nx*Nx))
     
     if t==250:
         np.save('Kobayashi_solutions/GDLSPG_'+str(N_lat)+'_testSol_'+str(testSol)+'_canny250',cannyFilter_approx.reshape((Nx,Nx)))

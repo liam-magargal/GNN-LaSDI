@@ -108,10 +108,10 @@ class architecture(nn.Module):
         self.conv4_2 = torch_geometric.nn.SAGEConv(256,256,aggr='mean',project=False,bias=False)
         nn.init.xavier_uniform_(self.conv4_2.lin_l.weight)
         
-        self.layer5 = torch.nn.Linear(512,n)
+        self.layer5 = torch.nn.Linear(512,n,bias=False)
         nn.init.xavier_uniform_(self.layer5.weight.data)
 
-        self.layer6 = torch.nn.Linear(n,512)
+        self.layer6 = torch.nn.Linear(n,512,bias=False)
         nn.init.xavier_uniform_(self.layer6.weight.data)
 
 
@@ -337,9 +337,9 @@ if __name__=="__main__":
     N_lat = int(sys.argv[1])
     N = 25600
     ns = 1
-    numVal = 25 #50
+    numVal = 25
     batchSize = 20
-    maxEpoch = 2500 #25000
+    maxEpoch = 2500
     
     directory = '2D_pooling_unpooling_Kobayashi_March18/' 
     # load graph hierarchy
